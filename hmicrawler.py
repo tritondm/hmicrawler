@@ -30,7 +30,11 @@ __maintainer__ = "Andreas Kraxner"
 __email__ = "andreas.kraxner@hblfa-tirol.at"
 __status__ = "Production"
 
-snitoken = 'ENTFERNT'
+# snitoken steht in config.py (neben diesem Skript, nicht im Git). Vorlage: config-example.py
+try:
+    from config import snitoken
+except ImportError:
+    raise SystemExit('config.py fehlt oder unvollstaendig (snitoken). Vorlage: config-example.py')
 
 cmd_getstorage='/StorageCardSD?UP=TRUE&FORCEBROWSE'
 cmd_delstorage='?DELETE&UP=TRUE&SingleUseToken='

@@ -9,9 +9,13 @@ the Warnings and Errorlogs are stored in [AlarmeWarnungen]_[MachineName]_[Nr].cs
 the Configfiles are downloadable by using the backup argument  
 example:  
 ```
-    hmicrawler.exe --url 'https://192.168.10.200:443' --dest '/tmp/fish' --backup --user '#youruser#' --password '#mypwd#'
+    python3 hmicrawler.py --url 'https://192.168.10.200:443' --dest '/tmp/fish' --backup --user '#youruser#' --password '#mypwd#'
 ```
 compiled by pyinstaller
 ```
 	pyinstaller --hidden-import requests --onefile hmicrawler.py
 ```
+
+## Konfiguration
+
+Der Token des Login-Formulars steht nicht im Code. `config-example.py` nach `config.py` kopieren und `snitoken` eintragen (`config.py` ist in `.gitignore`).
